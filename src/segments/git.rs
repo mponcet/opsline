@@ -35,9 +35,7 @@ impl Segment for GitSegment {
         if let Some(Ok((branch, _))) = current_branch {
             upstream = branch.upstream().ok().and_then(|b| b.get().target());
             local = branch.get().target();
-            if let Ok(Some(name)) = branch.name() {
-                branch_name = Some(name.to_owned());
-            }
+            branch_name = branch.name().ok().map(String::from);
         } else if let Ok(head) = repo.head() {
             // detached state
             if let Some(oid) = head.target() {
